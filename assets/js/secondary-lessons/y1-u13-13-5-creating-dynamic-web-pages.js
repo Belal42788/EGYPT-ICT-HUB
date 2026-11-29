@@ -2561,7 +2561,7 @@ THE SOFTWARE.
     var update, type = this.type;
     if (type.keyword && prevType === types$1.dot)
       { this.exprAllowed = false; }
-    else if (update = type.updateContext)
+    else if ((update = type.updateContext))
       { update.call(this, prevType); }
     else
       { this.exprAllowed = type.beforeExpr; }
@@ -5157,7 +5157,7 @@ THE SOFTWARE.
   // https://tc39.es/ecma262/#prod-ClassSubtraction
   pp$1.regexp_classSetExpression = function(state) {
     var result = CharSetOk, subResult;
-    if (this.regexp_eatClassSetRange(state)) ; else if (subResult = this.regexp_eatClassSetOperand(state)) {
+    if (this.regexp_eatClassSetRange(state)) ; else if ((subResult = this.regexp_eatClassSetOperand(state))) {
       if (subResult === CharSetString) { result = CharSetString; }
       // https://tc39.es/ecma262/#prod-ClassIntersection
       var start = state.pos;

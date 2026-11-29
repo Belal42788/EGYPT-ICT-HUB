@@ -516,11 +516,11 @@
         var allMarked = false;
 
         var titles = {
-          'lit-': { ar:'دراسة محكمة', en: 'Peer-reviewed study' },
-          'lit-': { ar:'بوست فيسبوك', en: 'Facebook post' },
-          'lit-': { ar:'إعلان ممول', en: 'Sponsored ad' },
-          'lit-': { ar:'خبر جريدة', en: 'Newspaper story' },
-          'lit-': { ar:'منشن في جروب', en: 'Group message' }
+          'lit-1': { ar:'دراسة محكمة', en: 'Peer-reviewed study' },
+          'lit-2': { ar:'بوست فيسبوك', en: 'Facebook post' },
+          'lit-3': { ar:'إعلان ممول', en: 'Sponsored ad' },
+          'lit-4': { ar:'خبر جريدة', en: 'Newspaper story' },
+          'lit-5': { ar:'منشن في جروب', en: 'Group message' }
         };
 
         function checkAllMarked() {
