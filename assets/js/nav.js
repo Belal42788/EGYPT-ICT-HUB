@@ -7,7 +7,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var sections = (secAttr || 'home').split(',');
   var links = document.querySelectorAll('.nav-links a[href^="#"]');
   function onScroll() {
-    nav.classList.toggle('show', window.scrollY > 100);
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    nav.classList.toggle('show', maxScroll < 140 || window.scrollY > 100);
     if (!secAttr) return; /* lesson pages drive the active link themselves */
     var pos = window.scrollY + 120;
     var cur = 'home';
