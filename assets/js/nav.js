@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var links = document.querySelectorAll('.nav-links a[href^="#"]');
   function onScroll() {
     var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    nav.classList.toggle('show', maxScroll < 140 || window.scrollY > 100);
+    /* Short pages (the two stage landing pages) cannot scroll far enough to bring the
+       header in, so show it from the top there; longer pages still slide it in. */
+    nav.classList.toggle('show', maxScroll < 200 || window.scrollY > 100);
     if (!secAttr) return; /* lesson pages drive the active link themselves */
     var pos = window.scrollY + 120;
     var cur = 'home';
