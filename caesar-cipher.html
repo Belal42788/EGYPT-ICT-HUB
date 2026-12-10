@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Caesar Cipher: Cryptography lesson | Egypt ICT Hub</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Cryptography lesson: the Caesar cipher. How every letter shifts by a fixed number, how to encrypt and decrypt a message yourself, and how the cipher gets broken. By Bilal Abdelnasser.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/lesson.css">
+  <link rel="stylesheet" href="assets/css/pages/caesar-cipher.css">
+</head>
+
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <nav id="topnav" aria-label="Sections" data-sections="idea,tool,story,break,quiz">
+    <div class="nav-inner">
+      <a href="index.html" aria-label="Egypt ICT Hub home"><img class="nav-logo" src="assets/logo-extracted.webp" alt="logo"></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#idea"><span class="tx-ar">الفكرة</span><span class="tx-en">Idea</span></a>
+        <a href="#tool"><span class="tx-ar">جرّبها</span><span class="tx-en">Try it</span></a>
+        <a href="#story"><span class="tx-ar">قصة قيصر</span><span class="tx-en">Caesar</span></a>
+        <a href="#break"><span class="tx-ar">إزاي تتكسر</span><span class="tx-en">Break it</span></a>
+        <a href="#quiz"><span class="tx-ar">أسئلة</span><span class="tx-en">Quiz</span></a>
+      </div>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="التبديل للعربية">AR</button>
+    </div>
+  </nav>
+
+<header class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="tx-ar">درس التشفير</span><span class="tx-en">Cryptography lesson</span></div>
+    <h1 class="hero-title"><span class="tx-ar">شفرة <span class="grad">قيصر</span></span><span class="tx-en">The Caesar <span class="grad">Cipher</span></span></h1>
+    <p class="hero-sub"><span class="tx-ar">لو الرسالة وقعت في إيد حد تاني، إزاي تخلّيها حروف ملهاش معنى؟ شفرة قيصر بترد على السؤال ده بحركة واحدة بسيطة: كل حرف بيتحرّك عدد ثابت من الخطوات في الأبجدية.</span><span class="tx-en">If your message lands in the wrong hands, how do you make it unreadable? The Caesar cipher answers that with one small move: every letter travels a fixed number of steps along the alphabet.</span></p>
+    <div class="hero-stats"><span><span class="tx-ar">5 أقسام</span><span class="tx-en">5 sections</span></span><span><span class="tx-ar">5 أسئلة</span><span class="tx-en">5 questions</span></span><span><span class="tx-ar">المفتاح من 1 لـ 25</span><span class="tx-en">Key 1 to 25</span></span></div>
+    <a href="#idea" class="hero-btn"><span class="tx-ar">يلا نبدأ ←</span><span class="tx-en">Let's start →</span></a>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="tk-head"><span><span class="tx-ar">نفس الكلمة، مفتاح متغيّر</span><span class="tx-en">Same word, changing key</span></span><span class="tk-key"><span class="tx-ar">المفتاح</span><span class="tx-en">Key</span> <b id="tkKey">3</b></span></div>
+      <div class="tk-row" id="tkPlain"></div>
+      <div class="tk-row" id="tkCipher"></div>
+      <div class="tk-foot"><span class="tx-ar">كل ما المفتاح يتغيّر، كل حرف بيتحرّك نفس عدد الخطوات</span><span class="tx-en">Every time the key changes, every letter moves the same number of steps</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="idea">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div>
+          <h2><span class="tx-ar">الفكرة في سطرين</span><span class="tx-en">The idea in two lines</span></h2>
+          <div class="tag"><span class="tx-ar">الشفرة — الحرف، المفتاح، والأبجدية</span><span class="tx-en">The cipher — letter, key, alphabet</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner card">
+      <p><span class="tx-ar">الشفرة (<span class="en">cipher</span>) معناها إنك بتستبدل كل حرف بحرف تاني بقاعدة معروفة للطرفين. في شفرة قيصر القاعدة بسيطة: كل حرف بيتقدّم عدد ثابت من الخطوات في الأبجدية، والرقم ده اسمه <b class="k">المفتاح</b> (<span class="en">key</span>).</span><span class="tx-en">A cipher replaces every letter with another letter, using a rule both sides know. In the Caesar cipher the rule is simple: each letter moves forward a fixed number of steps through the alphabet, and that number is the <b class="k">key</b>.</span></p>
+      <p><span class="tx-ar">لو المفتاح <b class="k">3</b>: الحرف <span class="en">A</span> يبقى <span class="en">D</span>، و<span class="en">B</span> يبقى <span class="en">E</span>، و<span class="en">C</span> يبقى <span class="en">F</span>. ولو الحرف وصل لآخر الأبجدية بيرجع للأول: <span class="en">X</span> يبقى <span class="en">A</span>، و<span class="en">Z</span> يبقى <span class="en">C</span>.</span><span class="tx-en">With key <b class="k">3</b>, A becomes D, B becomes E, C becomes F. When a letter runs past the end of the alphabet it wraps around: X becomes A, and Z becomes C.</span></p>
+      <div class="note"><span class="tx-ar"><b>خد بالك:</b> عشان تفك الرسالة بتمشي نفس عدد الخطوات بالعكس، فمش محتاج غير المفتاح.</span><span class="tx-en"><b>Worth knowing:</b> to read the message you walk the same number of steps backwards, so the key is all you need.</span></div>
+    </div>
+    <div class="section-inner">
+      <div class="demo-panel">
+        <span class="demo-label"><span class="tx-ar">حرّك المفتاح وشوف الأبجدية بتتحرك، ودوس على أي حرف</span><span class="tx-en">Move the key and watch the alphabet shift. Click any letter to see what it becomes.</span></span>
+        <div class="stripbox">
+          <div class="strip-head">
+            <div class="keybig"><span class="tx-ar">المفتاح</span><span class="tx-en">Key</span> <output id="keyOut">3</output></div>
+            <div class="pair"><span class="tx-ar">الحرف بيقابل</span><span class="tx-en">Letter maps to</span> <b id="pairOut">A → D</b></div>
+          </div>
+          <svg id="strip" role="img" aria-label="alphabet"></svg>
+          <div class="legend"><span><i class="a"></i><span class="tx-ar">الحرف الأصلي</span><span class="tx-en">Plain letter</span></span><span><i class="b"></i><span class="tx-ar">بعد التحويل</span><span class="tx-en">After the shift</span></span></div>
+          <input type="range" id="keyRange" min="1" max="25" step="1" value="3" aria-label="key">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tool">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div>
+          <h2><span class="tx-ar">جرّبها بنفسك</span><span class="tx-en">Try it yourself</span></h2>
+          <div class="tag"><span class="tx-ar">اكتب، شفّر، وافك — وانت شايف كل حرف بيروح فين</span><span class="tx-en">Type, encrypt, decrypt — and watch where each letter goes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner">
+      <div class="demo-panel">
+        <div class="row">
+          <div class="seg" role="group" aria-label="Direction">
+            <button type="button" data-dir="enc" class="on"><span class="tx-ar">تشفير</span><span class="tx-en">Encrypt</span></button>
+            <button type="button" data-dir="dec"><span class="tx-ar">فك التشفير</span><span class="tx-en">Decrypt</span></button>
+          </div>
+          <div class="step" aria-label="Key">
+            <button type="button" id="kMinus" aria-label="Decrease the key">−</button>
+            <output id="keyOut2">3</output>
+            <button type="button" id="kPlus" aria-label="Increase the key">+</button>
+          </div>
+        </div>
+        <label class="lbl" for="src" id="srcLbl"></label>
+        <input class="field" id="src" dir="ltr" autocomplete="off" spellcheck="false" value="MEET ME AT NOON">
+        <div class="out" id="out" aria-live="polite"></div>
+        <div class="maprow" id="map"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div>
+          <h2><span class="tx-ar">قصة قيصر</span><span class="tx-en">Caesar's story</span></h2>
+          <div class="tag"><span class="tx-ar">الشفرة اللي اتسمّت على اسم صاحبها</span><span class="tx-en">The cipher that took its maker's name</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner card">
+      <p><span class="tx-ar">يوليوس قيصر كان بيبعت أوامره للقادة مشفّرة بمفتاح 3. الرسالة كانت بتوصل، ولو وقعت في إيد حد تاني يقراها حروف ملهاش معنى. الشفرة اتنسبت ليه وبقى اسمها شفرة قيصر.</span><span class="tx-en">Julius Caesar sent orders to his commanders encrypted with key 3. The message still arrived, and anyone who intercepted it read letters that meant nothing. The cipher took his name.</span></p>
+      <div class="row" style="margin:16px 0 0">
+        <button class="btn" type="button" id="tryThree"><span class="tx-ar">جرّب مفتاح 3 على كلمتك</span><span class="tx-en">Try key 3 on your text</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="break">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <div>
+          <h2><span class="tx-ar">إزاي تتكسر</span><span class="tx-en">How it gets broken</span></h2>
+          <div class="tag"><span class="tx-ar">25 احتمال بس — جرّبهم كلهم في ثانية</span><span class="tx-en">Only 25 possibilities — all of them in a second</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner card">
+      <p><span class="tx-ar">شفرة قيصر ضعيفة. المفتاح من 1 لـ 25 بس، يعني 25 احتمال. أي حد يقدر يجرّبهم كلهم في ثواني من غير ما يعرف المفتاح. الطريقة دي اسمها <b class="k">القوة الغاشمة</b> (<span class="en">brute force</span>).</span><span class="tx-en">The Caesar cipher is weak. The key only runs from 1 to 25, so there are 25 possibilities. Anyone can try them all in seconds without knowing the key. This is called <b class="k">brute force</b>.</span></p>
+    </div>
+    <div class="section-inner">
+      <div class="demo-panel">
+        <span class="demo-label"><span class="tx-ar">واحد بس من الـ25 هتلاقيه كلمة ليها معنى. دوس على اللي شكله كلمة</span><span class="tx-en">Only one of the 25 reads as a real word. Click the one that looks like a word.</span></span>
+        <label class="lbl" for="bfSrc"><span class="tx-ar">الرسالة المشفّرة</span><span class="tx-en">Coded message</span></label>
+        <input class="field" id="bfSrc" dir="ltr" autocomplete="off" spellcheck="false" value="KHOOR">
+        <div class="bfgrid" id="bfGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <div>
+          <h2><span class="tx-ar">أسئلة سريعة</span><span class="tx-en">Quick questions</span></h2>
+          <div class="tag"><span class="tx-ar">جاوب وشوف النتيجة على طول</span><span class="tx-en">Answer and watch your score</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner card">
+      <div id="quizBody"></div>
+      <div class="score">
+        <div><span class="tx-ar">نتيجتك</span><span class="tx-en">Your score</span> <b id="scoreOut">0 من 5</b></div>
+        <button class="btn ghost" type="button" id="resetQuiz"><span class="tx-ar">من الأول</span><span class="tx-en">Start over</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer class="page-footer">
+    <div class="footer-line">
+      <img class="footer-logo" src="assets/logo-extracted.webp" alt="logo">
+      <span><span class="tx-ar">تمام! دلوقتي إنت عارف شفرة قيصر وإزاي تتكسر</span><span class="tx-en">That is it, you know the Caesar cipher and how it breaks</span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
+  <script>
+(function(){
+  "use strict";
+  var AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var key = 3, sel = 0, dir = "enc", lang = "en";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function L(a,e){ return lang === "ar" ? a : e; }
+
+  /* ---------- hero ticker ---------- */
+  var WORD = "SECRET";
+  var tkPlain = document.getElementById("tkPlain"),
+      tkCipher = document.getElementById("tkCipher"),
+      tkKey = document.getElementById("tkKey");
+  for (var i=0;i<WORD.length;i++){
+    var d = document.createElement("div"); d.className = "tile p"; d.textContent = WORD[i]; tkPlain.appendChild(d);
+    var c = document.createElement("div"); c.className = "tile c"; c.textContent = WORD[i]; tkCipher.appendChild(c);
+  }
+  var tkTiles = tkCipher.children, tkStep = 0;
+  function tkPaint(k){
+    for (var i=0;i<WORD.length;i++){
+      tkTiles[i].textContent = AZ[(AZ.indexOf(WORD[i]) + k) % 26];
+    }
+    tkKey.textContent = k;
+  }
+  tkPaint(3);
+  if (!reduced){
+    setInterval(function(){
+      tkStep = tkStep % 5 + 1;
+      tkPaint(tkStep);
+      for (var i=0;i<tkTiles.length;i++){
+        (function(el,i){
+          setTimeout(function(){
+            el.classList.remove("flip");
+            void el.offsetWidth;
+            el.classList.add("flip");
+          }, i*70);
+        })(tkTiles[i], i);
+      }
+    }, 2600);
+  }
+
+  /* ---------- alphabet strip ---------- */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("strip");
+  var CW = 30, BLOCK_H = 118;
+
+  function el(name, attrs){
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  function paintStrip(animate){
+    var hostW = svg.clientWidth || 780;
+    var narrow = hostW < 560;
+    var blocks = narrow ? [[0,13],[13,13]] : [[0,26]];
+    var len = blocks[0][1];
+    var W = len * CW;
+    var H = narrow ? BLOCK_H * 2 + 10 : BLOCK_H;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    blocks.forEach(function(b, bi){
+      var start = b[0], n = b[1], y0 = narrow ? bi * (BLOCK_H + 10) : 0;
+      svg.appendChild(el("line",{x1:0,y1:y0+44,x2:W,y2:y0+44,stroke:"#e6e9f6","stroke-width":1}));
+      svg.appendChild(el("line",{x1:0,y1:y0+100,x2:W,y2:y0+100,stroke:"#e6e9f6","stroke-width":1}));
+
+      var inside = (sel >= start && sel < start + n);
+      var hiTop = el("rect",{x:(sel-start)*CW+3,y:y0+13,width:24,height:30,rx:8,fill:"#1838f8"});
+      var hiBot = el("rect",{x:(sel-start)*CW+3,y:y0+69,width:24,height:30,rx:8,fill:"none",stroke:"#1838f8","stroke-width":1.6});
+      var conn = el("line",{x1:(sel-start)*CW+15,y1:y0+46,x2:(sel-start)*CW+15,y2:y0+66,stroke:"#1838f8","stroke-width":1.4,"stroke-dasharray":"3 3"});
+
+      for (var i=0;i<n;i++){
+        var tx = el("text",{x:i*CW+15,y:y0+36,"text-anchor":"middle","font-size":17,"font-weight":700,
+          fill:(inside && start+i===sel) ? "#ffffff" : "#4b5468",style:"cursor:pointer"});
+        tx.textContent = AZ[start+i];
+        tx.dataset.idx = start+i;
+        tx.addEventListener("click", function(){ sel = +this.dataset.idx; paintStrip(true); });
+        svg.appendChild(tx);
+
+        var bt = el("text",{x:i*CW+15,y:y0+92,"text-anchor":"middle","font-size":17,"font-weight":800,fill:"#1838f8"});
+        bt.textContent = AZ[(key + start + i) % 26];
+        if (animate){
+          bt.style.opacity = "0";
+          bt.style.transform = "translateY(-7px)";
+          bt.style.transition = "opacity .3s ease " + (i*14) + "ms, transform .35s ease " + (i*14) + "ms";
+        }
+        svg.appendChild(bt);
+        if (animate){
+          (function(node){
+            requestAnimationFrame(function(){ node.style.opacity="1"; node.style.transform="none"; });
+          })(bt);
+        }
+      }
+
+      if (inside){
+        svg.insertBefore(hiTop, svg.querySelector('text[data-idx="'+sel+'"]'));
+        svg.appendChild(conn);
+        svg.appendChild(hiBot);
+      }
+    });
+
+    document.getElementById("pairOut").textContent = AZ[sel] + " → " + AZ[(sel + key) % 26];
+  }
+
+  /* ---------- shared key ---------- */
+  var keyOut = document.getElementById("keyOut"),
+      keyOut2 = document.getElementById("keyOut2"),
+      range = document.getElementById("keyRange");
+
+  function setKey(k, animate){
+    key = ((k - 1 + 25) % 25) + 1;
+    keyOut.textContent = key;
+    keyOut2.textContent = key;
+    range.value = key;
+    range.style.setProperty("--p", ((key-1)/24*100) + "%");
+    paintStrip(animate !== false);
+    paintTool();
+    paintBF();
+  }
+  range.addEventListener("input", function(){ setKey(+range.value, true); });
+  document.getElementById("kMinus").addEventListener("click", function(){ setKey(key-1, true); });
+  document.getElementById("kPlus").addEventListener("click", function(){ setKey(key+1, true); });
+
+  /* ---------- encoder ---------- */
+  var src = document.getElementById("src"),
+      out = document.getElementById("out"),
+      map = document.getElementById("map"),
+      srcLbl = document.getElementById("srcLbl");
+
+  function conv(text, k, mode){
+    var res = "";
+    for (var i=0;i<text.length;i++){
+      var ch = text[i].toUpperCase();
+      var idx = AZ.indexOf(ch);
+      if (idx < 0){ res += text[i]; continue; }
+      var j = mode === "dec" ? (idx - k + 26) % 26 : (idx + k) % 26;
+      res += AZ[j];
+    }
+    return res;
+  }
+
+  function paintSrcLbl(){
+    srcLbl.innerHTML = dir === "enc"
+      ? '<span class="tx-ar">الكلام اللي عايز تشفّره</span><span class="tx-en">Text to encrypt</span>'
+      : '<span class="tx-ar">الرسالة المشفّرة اللي عايز تفكّها</span><span class="tx-en">Coded message to decrypt</span>';
+  }
+
+  function paintTool(){
+    out.textContent = conv(src.value, key, dir);
+    map.innerHTML = "";
+    var seen = {}, count = 0;
+    for (var i=0;i<src.value.length && count<12;i++){
+      var ch = src.value[i].toUpperCase();
+      if (AZ.indexOf(ch) < 0 || seen[ch]) continue;
+      seen[ch] = 1; count++;
+      var idx = AZ.indexOf(ch);
+      var j = dir === "dec" ? (idx - key + 26) % 26 : (idx + key) % 26;
+      var span = document.createElement("span");
+      span.className = "mc";
+      span.innerHTML = '<b>' + ch + '</b><i>›</i><span>' + AZ[j] + '</span>';
+      map.appendChild(span);
+    }
+  }
+  src.addEventListener("input", paintTool);
+
+  var segBtns = document.querySelectorAll(".seg button");
+  for (var s=0;s<segBtns.length;s++){
+    segBtns[s].addEventListener("click", function(){
+      for (var x=0;x<segBtns.length;x++) segBtns[x].classList.remove("on");
+      this.classList.add("on");
+      dir = this.dataset.dir;
+      paintSrcLbl();
+      paintTool();
+    });
+  }
+
+  document.getElementById("tryThree").addEventListener("click", function(){
+    setKey(3, true);
+    document.getElementById("tool").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------- brute force ---------- */
+  var bfSrc = document.getElementById("bfSrc"),
+      bfGrid = document.getElementById("bfGrid"),
+      picked = null;
+
+  function paintBF(){
+    var text = bfSrc.value.trim();
+    bfGrid.innerHTML = "";
+    if (!text) return;
+    for (var k=1;k<=25;k++){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bf" + (picked === k ? " pick" : "");
+      b.innerHTML = "<b>" + L("مفتاح ", "Key ") + k + "</b><span>" + conv(text, k, "dec") + "</span>";
+      b.dataset.k = k;
+      b.addEventListener("click", function(){
+        var kk = +this.dataset.k;
+        picked = (picked === kk) ? null : kk;
+        paintBF();
+      });
+      bfGrid.appendChild(b);
+    }
+  }
+  bfSrc.addEventListener("input", function(){ picked = null; paintBF(); });
+
+  /* ---------- quiz ---------- */
+  var QS = [
+    { q: {ar:"المفتاح 3. حرف A بيتحوّل لإيه؟", en:"Key 3. What does the letter A become?"},
+      o: [{ar:"D",en:"D"},{ar:"C",en:"C"},{ar:"B",en:"B"},{ar:"E",en:"E"}], a: 0,
+      w: {ar:"عدّ 3 خطوات بعد A: B، بعدها C، بعدها D.", en:"Count 3 steps past A: B, then C, then D."} },
+    { q: {ar:"كلمة CAT بمفتاح 1 بتطلع إيه؟", en:"What does CAT become with key 1?"},
+      o: [{ar:"DBU",en:"DBU"},{ar:"DAT",en:"DAT"},{ar:"ECU",en:"ECU"},{ar:"CBT",en:"CBT"}], a: 0,
+      w: {ar:"كل حرف خطوة واحدة لقدام: C→D، A→B، T→U.", en:"One step forward for each letter: C to D, A to B, T to U."} },
+    { q: {ar:"وصلتك رسالة KHOOR ومفتاحها 3. معناها إيه؟", en:"You receive KHOOR with key 3. What does it say?"},
+      o: [{ar:"HELLO",en:"HELLO"},{ar:"WORLD",en:"WORLD"},{ar:"HOUSE",en:"HOUSE"},{ar:"SHELL",en:"SHELL"}], a: 0,
+      w: {ar:"بنرجع 3 خطوات لورا: K→H، H→E، O→L، O→L، R→O.", en:"Walk 3 steps back: K to H, H to E, O to L, O to L, R to O."} },
+    { q: {ar:"لو المفتاح 25، حرف A بيتحوّل لإيه؟", en:"With key 25, what does A become?"},
+      o: [{ar:"Z",en:"Z"},{ar:"B",en:"B"},{ar:"A",en:"A"},{ar:"Y",en:"Y"}], a: 0,
+      w: {ar:"25 خطوة لقدام من A معناها خطوة واحدة لورا، لأن الأبجدية بترجع للأول: النتيجة Z.", en:"25 steps forward from A is one step back, because the alphabet wraps around: the answer is Z."} },
+    { q: {ar:"ليه شفرة قيصر سهلة في التكسير؟", en:"Why is the Caesar cipher easy to crack?"},
+      o: [{ar:"لأن الاحتمالات 25 بس، وأي حد يجرّبهم كلهم", en:"Only 25 possibilities, so anyone can try them all"},
+          {ar:"لأنها مكتوبة بالإنجليزي", en:"Because it is written in English"},
+          {ar:"لأنها محتاجة جهاز قوي", en:"Because it needs a powerful computer"},
+          {ar:"لأنها بتحوّل كل حرف لرقم", en:"Because it turns every letter into a number"}], a: 0,
+      w: {ar:"25 احتمال بس، وكلهم يتجرّبوا في ثواني. وكمان نفس الحرف بيتحوّل لنفس الحرف في كل مرة، فالنمط بيفضح الرسالة.",
+          en:"Only 25 keys, and all of them are tried in seconds. The same letter also always maps to the same letter, so the pattern gives it away."} }
+  ];
+
+  var quizBody = document.getElementById("quizBody"),
+      scoreOut = document.getElementById("scoreOut"),
+      answered = [], chosen = [];
+
+  var IC_OK = '<svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IC_NO = '<svg class="ic" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function correctCount(){
+    var c = 0;
+    for (var i=0;i<QS.length;i++){ if (answered[i] && chosen[i] === QS[i].a) c++; }
+    return c;
+  }
+  function updateScore(){
+    scoreOut.textContent = correctCount() + L(" من ", " of ") + QS.length;
+  }
+  function mark(qi, item, opts, why){
+    var oi = chosen[qi];
+    for (var bi=0; bi<opts.children.length; bi++){
+      var btn = opts.children[bi];
+      btn.disabled = true;
+      if (bi === item.a){ btn.classList.add("ok"); btn.querySelector(".icwrap").innerHTML = IC_OK; }
+      else if (bi === oi){ btn.classList.add("no"); btn.querySelector(".icwrap").innerHTML = IC_NO; }
+    }
+    why.classList.add("show");
+  }
+
+  function buildQuiz(keep){
+    if (!keep){ answered = []; chosen = []; }
+    quizBody.innerHTML = "";
+    QS.forEach(function(item, qi){
+      var wrap = document.createElement("div");
+      wrap.className = "q";
+      var h = document.createElement("h3");
+      h.textContent = L(item.q.ar, item.q.en);
+      wrap.appendChild(h);
+
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      var why = document.createElement("div");
+      why.className = "why";
+      why.innerHTML = '<b style="color:#1838f8">' + L("ليه؟ ", "Why? ") + '</b>' + L(item.w.ar, item.w.en);
+
+      item.o.forEach(function(opt, oi){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.innerHTML = '<span class="icwrap"></span><span>' + L(opt.ar, opt.en) + '</span>';
+        b.addEventListener("click", function(){
+          if (answered[qi]) return;
+          answered[qi] = true;
+          chosen[qi] = oi;
+          mark(qi, item, opts, why);
+          updateScore();
+        });
+        opts.appendChild(b);
+      });
+
+      wrap.appendChild(opts);
+      wrap.appendChild(why);
+      quizBody.appendChild(wrap);
+
+      if (answered[qi]) mark(qi, item, opts, why);
+    });
+    updateScore();
+  }
+  document.getElementById("resetQuiz").addEventListener("click", function(){ buildQuiz(false); });
+
+  /* ---------- language ---------- */
+  var toggle = document.getElementById("langToggle");
+
+  function applyLang(l){
+    lang = l;
+    var h = document.documentElement;
+    h.setAttribute("lang", l);
+    h.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+    toggle.textContent = l === "ar" ? "EN" : "AR";
+    window.currentLang = l;
+    try { localStorage.setItem("langPreference", l); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("langChange", { detail: { lang: l } }));
+    toggle.setAttribute("aria-label", l === "ar" ? "Switch to English" : "التبديل للعربية");
+    document.title = l === "ar"
+      ? "شفرة قيصر — درس التشفير | Egypt ICT Hub"
+      : "The Caesar Cipher: Cryptography lesson | Egypt ICT Hub";
+    svg.setAttribute("aria-label", l === "ar"
+      ? "صف الحروف الأصلية وتحته الحروف بعد التحويل"
+      : "The plain alphabet with the shifted alphabet underneath");
+    range.setAttribute("aria-label", l === "ar" ? "مفتاح التشفير" : "Cipher key");
+    buildQuiz(true);
+    paintBF();
+    requestAnimationFrame(function(){ paintStrip(false); });
+  }
+  toggle.addEventListener("click", function(){ applyLang(lang === "ar" ? "en" : "ar"); });
+
+  /* ---------- reveal (the header itself is nav.js) ---------- */
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -6% 0px", threshold:.06});
+    Array.prototype.forEach.call(document.querySelectorAll(".section-inner"), function(n){ io.observe(n); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".section-inner"), function(n){ n.classList.add("visible"); });
+  }
+
+  /* ---------- boot ---------- */
+  paintSrcLbl();
+  setKey(3, false);
+  buildQuiz(false);
+  var rt;
+  window.addEventListener("resize", function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ paintStrip(false); }, 120);
+  });
+})();
+</script>
+</body>
+
+</html>
