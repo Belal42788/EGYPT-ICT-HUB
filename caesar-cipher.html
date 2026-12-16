@@ -38,7 +38,7 @@
     <div class="hero-badge"><span class="tx-ar">درس التشفير</span><span class="tx-en">Cryptography lesson</span></div>
     <h1 class="hero-title"><span class="tx-ar">شفرة <span class="grad">قيصر</span></span><span class="tx-en">The Caesar <span class="grad">Cipher</span></span></h1>
     <p class="hero-sub"><span class="tx-ar">لو الرسالة وقعت في إيد حد تاني، إزاي تخلّيها حروف ملهاش معنى؟ شفرة قيصر بترد على السؤال ده بحركة واحدة بسيطة: كل حرف بيتحرّك عدد ثابت من الخطوات في الأبجدية.</span><span class="tx-en">If your message lands in the wrong hands, how do you make it unreadable? The Caesar cipher answers that with one small move: every letter travels a fixed number of steps along the alphabet.</span></p>
-    <div class="hero-stats"><span><span class="tx-ar">5 أقسام</span><span class="tx-en">5 sections</span></span><span><span class="tx-ar">5 أسئلة</span><span class="tx-en">5 questions</span></span><span><span class="tx-ar">المفتاح من 1 لـ 25</span><span class="tx-en">Key 1 to 25</span></span></div>
+    <div class="hero-stats"><span><span class="tx-ar">5 أقسام</span><span class="tx-en">5 sections</span></span><span><span class="tx-ar">5 أسئلة</span><span class="tx-en">5 questions</span></span><span><span class="tx-ar">المفتاح من 0 لـ 25</span><span class="tx-en">Key 0 to 25</span></span></div>
     <a href="#idea" class="hero-btn"><span class="tx-ar">يلا نبدأ ←</span><span class="tx-en">Let's start →</span></a>
 
     <div class="ticker" aria-hidden="true">
@@ -76,7 +76,7 @@
           </div>
           <svg id="strip" role="img" aria-label="alphabet"></svg>
           <div class="legend"><span><i class="a"></i><span class="tx-ar">الحرف الأصلي</span><span class="tx-en">Plain letter</span></span><span><i class="b"></i><span class="tx-ar">بعد التحويل</span><span class="tx-en">After the shift</span></span></div>
-          <input type="range" id="keyRange" min="1" max="25" step="1" value="3" aria-label="key">
+          <input type="range" id="keyRange" min="0" max="25" step="1" value="3" aria-label="key">
         </div>
       </div>
     </div>
@@ -137,16 +137,16 @@
         <div class="section-number">04</div>
         <div>
           <h2><span class="tx-ar">إزاي تتكسر</span><span class="tx-en">How it gets broken</span></h2>
-          <div class="tag"><span class="tx-ar">25 احتمال بس — جرّبهم كلهم في ثانية</span><span class="tx-en">Only 25 possibilities — all of them in a second</span></div>
+          <div class="tag"><span class="tx-ar">26 احتمال بس — جرّبهم كلهم في ثانية</span><span class="tx-en">Only 26 possibilities — all of them in a second</span></div>
         </div>
       </div>
     </div>
     <div class="section-inner card">
-      <p><span class="tx-ar">شفرة قيصر ضعيفة. المفتاح من 1 لـ 25 بس، يعني 25 احتمال. أي حد يقدر يجرّبهم كلهم في ثواني من غير ما يعرف المفتاح. الطريقة دي اسمها <b class="k">القوة الغاشمة</b> (<span class="en">brute force</span>).</span><span class="tx-en">The Caesar cipher is weak. The key only runs from 1 to 25, so there are 25 possibilities. Anyone can try them all in seconds without knowing the key. This is called <b class="k">brute force</b>.</span></p>
+      <p><span class="tx-ar">شفرة قيصر ضعيفة. المفتاح من 0 لـ 25 بس، يعني 26 احتمال. أي حد يقدر يجرّبهم كلهم في ثواني من غير ما يعرف المفتاح. الطريقة دي اسمها <b class="k">القوة الغاشمة</b> (<span class="en">brute force</span>).</span><span class="tx-en">The Caesar cipher is weak. The key only runs from 0 to 25, so there are 26 possibilities. Anyone can try them all in seconds without knowing the key. This is called <b class="k">brute force</b>.</span></p>
     </div>
     <div class="section-inner">
       <div class="demo-panel">
-        <span class="demo-label"><span class="tx-ar">واحد بس من الـ25 هتلاقيه كلمة ليها معنى. دوس على اللي شكله كلمة</span><span class="tx-en">Only one of the 25 reads as a real word. Click the one that looks like a word.</span></span>
+        <span class="demo-label"><span class="tx-ar">واحد بس من الـ26 هتلاقيه كلمة ليها معنى. دوس على اللي شكله كلمة</span><span class="tx-en">Only one of the 26 reads as a real word. Click the one that looks like a word.</span></span>
         <label class="lbl" for="bfSrc"><span class="tx-ar">الرسالة المشفّرة</span><span class="tx-en">Coded message</span></label>
         <input class="field" id="bfSrc" dir="ltr" autocomplete="off" spellcheck="false" value="KHOOR">
         <div class="bfgrid" id="bfGrid"></div>
@@ -294,11 +294,11 @@
       range = document.getElementById("keyRange");
 
   function setKey(k, animate){
-    key = ((k - 1 + 25) % 25) + 1;
+    key = ((k % 26) + 26) % 26;
     keyOut.textContent = key;
     keyOut2.textContent = key;
     range.value = key;
-    range.style.setProperty("--p", ((key-1)/24*100) + "%");
+    range.style.setProperty("--p", (key / 25 * 100) + "%");
     paintStrip(animate !== false);
     paintTool();
     paintBF();
@@ -374,7 +374,7 @@
     var text = bfSrc.value.trim();
     bfGrid.innerHTML = "";
     if (!text) return;
-    for (var k=1;k<=25;k++){
+    for (var k=0;k<=25;k++){
       var b = document.createElement("button");
       b.type = "button";
       b.className = "bf" + (picked === k ? " pick" : "");
@@ -405,12 +405,12 @@
       o: [{ar:"Z",en:"Z"},{ar:"B",en:"B"},{ar:"A",en:"A"},{ar:"Y",en:"Y"}], a: 0,
       w: {ar:"25 خطوة لقدام من A معناها خطوة واحدة لورا، لأن الأبجدية بترجع للأول: النتيجة Z.", en:"25 steps forward from A is one step back, because the alphabet wraps around: the answer is Z."} },
     { q: {ar:"ليه شفرة قيصر سهلة في التكسير؟", en:"Why is the Caesar cipher easy to crack?"},
-      o: [{ar:"لأن الاحتمالات 25 بس، وأي حد يجرّبهم كلهم", en:"Only 25 possibilities, so anyone can try them all"},
+      o: [{ar:"لأن الاحتمالات 26 بس، وأي حد يجرّبهم كلهم", en:"Only 26 possibilities, so anyone can try them all"},
           {ar:"لأنها مكتوبة بالإنجليزي", en:"Because it is written in English"},
           {ar:"لأنها محتاجة جهاز قوي", en:"Because it needs a powerful computer"},
           {ar:"لأنها بتحوّل كل حرف لرقم", en:"Because it turns every letter into a number"}], a: 0,
-      w: {ar:"25 احتمال بس، وكلهم يتجرّبوا في ثواني. وكمان نفس الحرف بيتحوّل لنفس الحرف في كل مرة، فالنمط بيفضح الرسالة.",
-          en:"Only 25 keys, and all of them are tried in seconds. The same letter also always maps to the same letter, so the pattern gives it away."} }
+      w: {ar:"26 احتمال بس، وكلهم يتجرّبوا في ثواني. وكمان نفس الحرف بيتحوّل لنفس الحرف في كل مرة، فالنمط بيفضح الرسالة.",
+                en:"Only 26 keys, and all of them are tried in seconds. The same letter also always maps to the same letter, so the pattern gives it away."} }
   ];
 
   var quizBody = document.getElementById("quizBody"),
